@@ -101,7 +101,10 @@ gap: 10px;
 .card-body input{width: 444px; height: 22px;
 border: none;
 background-color: transparent;
+outline: none;
 
+font-family: 'Inter', sans-serif;
+    font-size: 18px;
 }
 .active-card1{
     width: 46px;
@@ -114,18 +117,16 @@ background-color: transparent;
     width: 97.5%;
     height: 325px;
     border-radius: 24px;
-    margin-top: 48px;
-    margin-left: 24px;
-    margin-right: 24px;
+
+    display: flex;
+   align-items: center;
+   justify-content: center;
+    flex-direction: column;
+
+    margin: 48px auto;
 }
 .body{
     background-color: #F8F9FF;
-}
-
-.sas{
-    margin-top: 64px;
-margin-left: 25%;
-
 }
 .card-body{
     width: 672px;
@@ -136,6 +137,184 @@ margin-left: 25%;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-left: 27%;
     
+    
+}
+.card-icon{
+    width: 16px;
+    height: 20px;
+    margin-right: 12px;
+}
+.active-card{
+    width: 140px;
+    height: 48px;
+    display: flex;
+background-color: #006E2F;
+border-radius: 16px;
+align-items: center;
+justify-content: center;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    
+    color: #F8F9FF;
+    text-decoration: none;
+}
+
+.wasd{
+    display: flex;
+    gap: 8px;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    
+}
+.card-footer{
+    color: #3D4A3D;
+}
+
+.active-card1{
+ width: 70px;
+    height: 24px;
+    display: flex;
+background-color: #DCE9FF;
+border-radius: 16px;width: 70px;
+    height: 24px;
+    display: flex;
+background-color: #DCE9FF;
+border-radius: 16px;width: 70px;
+    height: 24px;
+    display: flex;
+background-color: #DCE9FF  ;
+border-radius: 16px;
+border-radius: 9999px;
+align-items: center;
+    justify-content: center;
+     color: #0B1C30;
+    text-decoration: none;
+}
+.card2{
+    width: 394px; ;
+    height: 544px;
+    background-color: #ffffff;
+    border-color: #BCCBB9;
+    border-width: 2px;
+
+    border-radius: 24px;
+}
+.card-body23{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;   
+    margin-top: 16px;
+}
+
+
+body{
+    background-color:#EFF4FF;
+}
+.card-header2{
+display: flex;
+flex-direction: row;
+ font-family: 'Montserrat', sans-serif;
+ padding: 24px;
+ font-size: 24px;
+ 
+
+
+
+    gap: 115px;
+margin-top: 25px;
+  
+    align-items: center;
+    Justify-content: center;
+}
+
+.card-body2{
+font-size: 24px;
+ font-family: 'Inter', sans-serif;
+
+ display: flex;
+
+ 
+   
+}
+.active-card34{
+font-size: 12px;
+text-decoration: none;
+color: #006E2F;
+ width: 105px;
+    height: 24px;
+    display: flex;
+background-color: #006e3017;
+border-radius: 99999px;
+align-items: center;
+    justify-content: center;
+
+
+
+
+}
+.Active13{
+
+ font-family: 'Inter', sans-serif;
+ width: 344px;
+    height: 48px;
+    display: flex;
+background-color: #EFF4FF;
+border-radius: 16px;
+border-radius: 12px;
+gap:  auto;
+align-items: center;
+    justify-content: center;
+     color: #0B1C30;
+    text-decoration: none;
+     width: 344px;
+    height: 48px;
+    display: flex;
+background-color: #EFF4FF;
+border-radius: 16px;
+border-radius: 12px;
+ width: 344px;
+    height: 48px;
+    display: flex;
+background-color: #EFF4FF;
+border-radius: 16px;
+border-radius: 12px;
+font-family: 'Inter', sans-serif;
+    
+  
+    color: #0B1C30;
+
+    display: flex;
+    align-items: center;
+    margin-left: 16px;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: 0px 12px;
+
+  
+}
+.product-name{
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #0B1C30;
+    margin-right: 12px;
+    
+}
+.card-header23{
+    display: flex;
+    flex-direction: row;
+    font-family: 'Montserrat', sans-serif;
+    
+    font-size: 24px;
+    gap: 8px;
+    
+  
+    align-items: center;
+        
+   
 }
