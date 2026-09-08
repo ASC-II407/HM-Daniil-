@@ -159,7 +159,10 @@ const recipeDialogContent = document.querySelector('#recipe-dialog-content');
 function openRecipeDetails(title) {
 	const recipe = recipes.find((item) => item.title === title);
 	if (!recipe) return;
-	recipeDialogContent.innerHTML = `<span class="recipe-dialog-tag">${recipe.goal}</span><h2>${recipe.title}</h2><div class="recipe-dialog-meta"><span>${recipe.time} минут</span><span>${recipe.calories} ккал</span><span>${recipe.level}</span></div><h3>Ингредиенты</h3><ul>${recipe.ingredients.map((item) => `<li>${item}</li>`).join('')}</ul><h3>Приготовление</h3><ol>${recipe.steps.map((item) => `<li>${item}</li>`).join('')}</ol><h3>Замены</h3><p>${recipe.substitutions}</p>`;
+	const protein = Math.round(recipe.calories * (recipe.goal === 'Набор массы' ? 0.09 : 0.07));
+	const description = recipe.goal === 'Похудение' ? 'Легкое блюдо с большим количеством овощей и умеренной калорийностью.' : recipe.goal === 'Набор массы' ? 'Питательное блюдо с белком и энергией для восстановления и роста.' : 'Сбалансированное блюдо для разнообразного ежедневного питания.';
+	const equipment = recipe.title.includes('Суп') ? 'Кастрюля, блендер, нож' : recipe.title.includes('Запеч') ? 'Форма для запекания, духовка, нож' : 'Сковорода или миска, нож, разделочная доска';
+	recipeDialogContent.innerHTML = `<span class="recipe-dialog-tag">${recipe.goal}</span><h2>${recipe.title}</h2><p class="recipe-description">${description}</p><div class="recipe-dialog-meta"><span>Подготовка: 10 мин</span><span>Готовка: ${recipe.time} мин</span><span>Порции: 2</span><span>${recipe.calories} ккал</span></div><div class="recipe-nutrition"><strong>Примерно на порцию</strong><span>Белки: ${protein} г</span><span>Жиры: ${Math.round(recipe.calories * 0.03)} г</span><span>Углеводы: ${Math.round(recipe.calories * 0.12)} г</span></div><h3>Ингредиенты</h3><ul>${recipe.ingredients.map((item) => `<li>${item}</li>`).join('')}</ul><h3>Оборудование</h3><p>${equipment}</p><h3>Приготовление</h3><ol>${recipe.steps.map((item, index) => `<li><strong>Шаг ${index + 1}.</strong> ${item}</li>`).join('')}</ol><h3>Замены и советы</h3><p>${recipe.substitutions}</p><p class="recipe-tip">Совет KitchenWise: проверьте продукты в Pantry перед началом приготовления и подготовьте ингредиенты заранее.</p>`;
 	recipeDialog.showModal();
 }
 
@@ -305,6 +308,7 @@ const aiMessages = document.querySelector('#ai-messages');
 const aiChatForm = document.querySelector('#ai-chat-form');
 const aiChatInput = document.querySelector('#ai-chat-input');
 const aiConversation = [];
+const AI_API_URL = window.AI_API_URL || (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://localhost:3000/api/chat' : 'https://REPLACE_WITH_RENDER_SERVICE.onrender.com/api/chat');
 
 function addAiMessage(text, author) {
 	const message = document.createElement('p');
@@ -376,7 +380,7 @@ function getAssistantAnswer(question) {
 
 async function requestAiAnswer(question) {
 	try {
-		const response = await fetch('http://localhost:3000/api/chat', {
+		const response = await fetch(AI_API_URL, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
