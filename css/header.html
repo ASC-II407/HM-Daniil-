@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Рецепты</title>
     <link rel="stylesheet" href="header.css">
 </head>
 
@@ -15,10 +15,10 @@
                 <a href="" class="Active3"><img src="Container.svg" alt="" width="161" height="32"></a>
             </div>
             <nav class="nav">
-                <a href="#" class="active" width="48" height="24">Home</a>
-                <a href="#" class="active" width="48" height="24">My Recipes</a>
-                <a href="#" class="active" width="48" height="24">Pantry</a>
-                <a href="#" class="active" width="48" height="24">Profile</a>
+                <a href="#home" class="active nav-link" data-view="home">Home</a>
+                <a href="#recipes" class="active nav-link" data-view="recipes">My Recipes</a>
+                <a href="#pantry" class="active nav-link" data-view="pantry">Pantry</a>
+                <a href="#profile" class="active nav-link" data-view="profile">Profile</a>
 
 
             </nav>
@@ -27,41 +27,43 @@
         <div class="search1">
             <div class="search">
                 <img class="search-icon" src="Margin.svg" alt="Search Icon" width="26" height="18">
-                <input type="text" placeholder="Поиск рецептов...">
+                <input id="recipe-search" type="search" placeholder="Поиск рецептов..." aria-label="Поиск рецептов">
             </div>
 
 
 
             <nav class="btn">
-                <a href="" class="Active1"><img src="Icon.svg" alt="" width="16" height="20"></a>
-                <a href="" class="Active2"><img src="Icon (1).svg" alt="" width="20" height="20"></a>
+                <button class="header-icon-button Active1" id="notifications-button" type="button" aria-label="Уведомления" title="Уведомления"><img src="Icon.svg" alt="" width="16" height="20"></button>
+                <button class="header-icon-button Active2" id="settings-button" type="button" aria-label="Настройки" title="Настройки"><img src="Icon (1).svg" alt="" width="20" height="20"></button>
             </nav>
         </div>
     </header>
 
 
-    <div class='card'>
+    <main id="app-content">
+    <div class='card view-section' data-section="home">
         <div class='card-header'>
             <img class="sas" src="Heading 1_margin.png" alt="">
         </div>
-        <div class='card-body'>
+        <div class='card-body' id="ingredient-form">
             <img class="card-icon" src="container.png" alt="" width="16" height="20">
-            <input type="text" placeholder="Добавьте курицу, шпинат, чеснок..." width="444px" height="22px">
-            <a href="#" class="active-card" width="76" height="24">Добавить</a>
-        </div>
-        <div class="wasd">
-
-            <a href="#" class="active-card1" width="76" height="24">рецепт1</a>
-            <a href="#" class="active-card1" width="76" height="24">рецепт2</a>
-            <a href="#" class="active-card1" width="76" height="24">рецепт3</a>
-            <div class="card-footer">
-                популярное:
-            </div>
+            <input id="ingredient-input" type="text" placeholder="Добавьте курицу, шпинат, чеснок...">
+            <button id="add-ingredient" class="active-card" type="button">Добавить</button>
         </div>
     </div>
-<div class="cards">
+    <div class="cards view-section" data-section="home">
 
     <div class="card2">
+        <div class="popular-products">
+            <div class="card-footer">часто используются:</div>
+            <div id="popular-ingredients" class="popular-ingredients" aria-label="Популярные продукты">
+                <button class="active-card1 popular-ingredient" type="button">Курица</button>
+                <button class="active-card1 popular-ingredient" type="button">Шпинат</button>
+                <button class="active-card1 popular-ingredient" type="button">Чеснок</button>
+                <button class="active-card1 popular-ingredient" type="button">Помидоры</button>
+                <button class="active-card1 popular-ingredient" type="button">Рис</button>
+            </div>
+        </div>
         <div class="card-header2">
 
             <div class='card-header23' width="444px" height="22px">
@@ -71,18 +73,10 @@
             </div>
             <div class='card-body2'>
 
-                <a href="#" class="active-card34" width="76" height="24">3 ингредиента</a>
+                <span id="pantry-count" class="active-card34">0 ингредиентов</span>
             </div>
         </div>
-        <div class="card-body23">
-
-            <a href="" class="Active13"><img src="Button.png" alt="" width="14" height="14"><b
-                    class="product-name">продукт</b></a>
-            <a href="" class="Active13"><img src="Button.png" alt="" width="14" height="14"><b
-                    class="product-name">продукт</b></a>
-            <a href="" class="Active13"><img src="Button.png" alt="" width="14" height="14"><b
-                    class="product-name">продукт</b></a>
-        </div>
+        <div id="home-pantry-list" class="card-body23"></div>
     </div>
 
 <div class="card3">
@@ -90,11 +84,26 @@
 
  <h2 class="card-title">Ваша цель на сегодня</h2>
  <div class="card-body38">
-    <a href="#" class="active-card3 goal-button" aria-pressed="true">Здоровое питание</a>
-    <a href="#" class="active-card14 goal-button" aria-pressed="false">Похудение</a>
-    <a href="#" class="active-card15 goal-button" aria-pressed="false">Набор массы</a>
+            <button class="active-card3 goal-button" type="button" aria-pressed="true">Здоровое питание</button>
+            <button class="active-card14 goal-button" type="button" aria-pressed="false">Похудение</button>
+            <button class="active-card15 goal-button" type="button" aria-pressed="false">Набор массы</button>
 </div>
 </div>
+
+    <section id="ai-panel" class="ai-panel" aria-labelledby="ai-title" hidden>
+        <div class="ai-panel-header">
+            <div>
+                <span class="ai-eyebrow">AI kitchen assistant</span>
+                <h3 id="ai-title">Ваше меню</h3>
+            </div>
+            <button id="close-ai" type="button" aria-label="Закрыть помощника">&times;</button>
+        </div>
+        <div id="ai-messages" class="ai-messages" aria-live="polite"></div>
+        <form id="ai-chat-form" class="ai-chat-form">
+            <input id="ai-chat-input" type="text" placeholder="Спросите про питание или рецепт..." autocomplete="off">
+            <button type="submit" aria-label="Отправить сообщение">&#8593;</button>
+        </form>
+    </section>
 
     <div class="goal-empty-state">
         <div class="goal-empty-icon" aria-hidden="true">
@@ -110,56 +119,64 @@
 
 </div>
 
-<section class="recommended-section" aria-labelledby="recommended-title">
+<section class="recommended-section view-section" data-section="home recipes" aria-labelledby="recommended-title">
     <div class="recommended-heading">
         <div>
             <h2 id="recommended-title">Рекомендовано для вас</h2>
             <p>Популярные идеи на основе вашего профиля</p>
         </div>
-        <a class="recommended-all" href="#">Смотреть все &#8250;</a>
+        <a class="recommended-all nav-link" data-view="recipes" href="#recipes">Смотреть все &#8250;</a>
     </div>
+    <div class="recipe-filters" aria-label="Фильтр рецептов">
+        <button class="recipe-filter is-active" type="button" data-filter="all">Все</button>
+        <button class="recipe-filter" type="button" data-filter="Похудение">Похудение</button>
+        <button class="recipe-filter" type="button" data-filter="Набор массы">Набор массы</button>
+        <button class="recipe-filter" type="button" data-filter="Здоровое питание">Здоровое питание</button>
+        <label class="pantry-filter"><input id="pantry-only" type="checkbox"> Только из Pantry</label>
+    </div>
+    <div id="recipe-grid" class="recipe-grid"></div>
+</section>
 
-    <div class="recipe-grid">
-        <article class="recipe-card">
-            <div class="recipe-image-wrap">
-                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=85" alt="Салат с лососем и авокадо">
-                <span class="recipe-tag">Высокий белок</span>
-            </div>
-            <div class="recipe-content">
-                <h3>Салат с лососем и авокадо</h3>
-                <div class="recipe-meta"><span>◷ 20 мин</span><span>◉ 450 ккал</span><span>⚑ Легко</span></div>
-                <div class="recipe-progress"></div>
-                <a class="recipe-button" href="#">Смотреть рецепт</a>
-            </div>
-        </article>
+<section class="page-panel view-section" data-section="pantry" aria-labelledby="pantry-title">
+    <h1 id="pantry-title">Моя кладовая</h1>
+    <p>Ингредиенты, которые всегда под рукой.</p>
+    <div id="pantry-list" class="pantry-list"></div>
+</section>
 
-        <article class="recipe-card">
-            <div class="recipe-image-wrap">
-                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Овощное рагу с чесноком">
-                <span class="recipe-tag">До 30 мин</span>
-            </div>
-            <div class="recipe-content">
-                <h3>Овощное рагу с чесноком</h3>
-                <div class="recipe-meta"><span>◷ 25 мин</span><span>◉ 320 ккал</span><span>⚑ Новичок</span></div>
-                <div class="recipe-progress"></div>
-                <a class="recipe-button" href="#">Смотреть рецепт</a>
-            </div>
-        </article>
-
-        <article class="recipe-card">
-            <div class="recipe-image-wrap">
-                <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85" alt="Курица на подушке из шпината">
-                <span class="recipe-tag">Для новичков</span>
-            </div>
-            <div class="recipe-content">
-                <h3>Курица на подушке из шпината</h3>
-                <div class="recipe-meta"><span>◷ 15 мин</span><span>◉ 380 ккал</span><span>⚑ Легко</span></div>
-                <div class="recipe-progress"></div>
-                <a class="recipe-button" href="#">Смотреть рецепт</a>
-            </div>
-        </article>
+<section class="page-panel view-section" data-section="profile" aria-labelledby="profile-title">
+    <h1 id="profile-title">Профиль</h1>
+    <p>Управляйте аккаунтом и предпочтениями.</p>
+    <form id="profile-form" class="profile-form">
+        <label for="profile-name">Имя</label>
+        <input id="profile-name" type="text" placeholder="Ваше имя" required>
+        <label for="profile-email">Gmail</label>
+        <input id="profile-email" type="email" placeholder="your.name@gmail.com" required>
+        <button class="active-card" type="submit">Сохранить аккаунт</button>
+        <span id="profile-status" role="status"></span>
+    </form>
+    <div class="account-section">
+        <h2>Мои аккаунты</h2>
+        <p>Сохранённые аккаунты можно переключать в один клик.</p>
+        <div id="account-list" class="account-list"></div>
     </div>
 </section>
+</main>
+
+<aside id="settings-panel" class="settings-panel" aria-hidden="true">
+    <div class="settings-heading"><h2>Настройки</h2><button id="close-settings" type="button" aria-label="Закрыть">&times;</button></div>
+    <label class="settings-option"><span>Темная тема</span><input id="theme-toggle" type="checkbox"></label>
+    <label class="settings-option"><span>Компактный вид</span><input id="compact-toggle" type="checkbox"></label>
+    <label class="settings-option"><span>Показывать уведомления</span><input id="notifications-toggle" type="checkbox"></label>
+    <label class="settings-option"><span>Анимации</span><input id="animations-toggle" type="checkbox"></label>
+    <label class="settings-option settings-select"><span>Размер текста</span><select id="font-size-select"><option value="normal">Обычный</option><option value="large">Крупный</option></select></label>
+</aside>
+
+<div id="notification-toast" class="notification-toast is-visible" role="status">У вас 3 новых рекомендации</div>
+
+<dialog id="recipe-dialog" class="recipe-dialog">
+    <button id="close-recipe-dialog" class="recipe-dialog-close" type="button" aria-label="Закрыть рецепт">&times;</button>
+    <div id="recipe-dialog-content"></div>
+</dialog>
 
 
 
