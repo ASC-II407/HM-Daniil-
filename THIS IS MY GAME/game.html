@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a10">
+    <meta name="description" content="QUANTUM: Две жизни — платформер о коте-физике Эрвине, который меняет твёрдую, жидкую и газообразную форму.">
+    <title>QUANTUM: Две жизни</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="game.html" aria-label="QUANTUM: Две жизни">
+                <span class="brand-mark" aria-hidden="true">Q</span>
+                <span>QUANTUM<span class="brand-dot">:</span> <span class="brand-sub">ДВЕ ЖИЗНИ</span></span>
+            </a>
+            <div class="topbar-center"><span class="live-dot"></span> ЭКСПЕРИМЕНТ № 05 — ПОЛНЫЙ ЦИКЛ</div>
+            <div class="topbar-actions">
+                <button class="sound-button" id="sound-toggle" type="button" aria-label="Включить звук" title="Звук выключен">
+                    <span aria-hidden="true">♫</span><span class="sound-label">ЗВУК</span>
+                </button>
+                <button class="settings-button" id="settings-open" type="button" aria-haspopup="dialog" aria-controls="settings-dialog">⚙ <span>НАСТРОЙКИ</span></button>
+            </div>
+        </header>
+
+        <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+            <div class="settings-heading">
+                <div><span class="section-kicker">ПОДСТРОЙ ЭКСПЕРИМЕНТ</span><h2 id="settings-title">Настройки</h2></div>
+                <button class="icon-button" id="settings-close" type="button" aria-label="Закрыть настройки">×</button>
+            </div>
+            <label class="setting-row" for="difficulty-select">
+                <span><strong>Сложность</strong><small>История: больше жизней и длиннее безопасные интервалы</small></span>
+                <select id="difficulty-select">
+                    <option value="standard">Обычная</option>
+                    <option value="story">История</option>
+                </select>
+            </label>
+            <label class="setting-row" for="reduced-motion">
+                <span><strong>Уменьшить движение и вспышки</strong><small>Замедляет фоновые эффекты и убирает вспышку при смене формы</small></span>
+                <input id="reduced-motion" type="checkbox">
+            </label>
+            <fieldset class="key-bindings">
+                <legend>Управление · нажми кнопку и затем нужную клавишу</legend>
+                <div class="key-bindings-grid" id="key-bindings-grid"></div>
+                <small class="settings-note">Прыжок доступен в твёрдой форме. В газе лети вверх клавишами W / ↑, вниз — S / ↓.</small>
+            </fieldset>
+            <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+        </dialog>
+
+        <section class="intro-row">
+            <div>
+                <p class="eyebrow"><span>КВАНТОВЫЙ ПЛАТФОРМЕР</span><span class="eyebrow-line"></span><span id="chapter-progress">ПРОЛОГ <b>01</b> / 05</span></p>
+                <h1>Один кот.<br><span>Три формы.</span> Ни одной инструкции.</h1>
+                <p class="lead">Эрвин сам построил машину, разорвавшую его реальность. Теперь только он может её починить — если поймёт, кем стал.</p>
+            </div>
+            <div class="mission-card">
+                <span class="mission-icon" aria-hidden="true">⌁</span>
+                <div><span class="mission-caption">ТЕКУЩАЯ ГЛАВА</span><strong id="mission-title">Лаборатория. Сбой.</strong></div>
+                <span class="mission-index" id="mission-index">01—05</span>
+            </div>
+        </section>
+
+        <details class="physics-overview" id="physics-overview" open>
+            <summary class="physics-overview-heading">
+                <div>
+                    <span class="section-kicker">КРАТКИЙ СПРАВОЧНИК · ПЕРЕД ИГРОЙ</span>
+                    <h2 id="physics-overview-title">Физика, которая работает в игре</h2>
+                    <p>Ньютон I–II · гравитация · трение · состояния вещества · импульсы · квантовая аналогия</p>
+                </div>
+                <span class="physics-overview-badge">6 ПРИНЦИПОВ <i aria-hidden="true">⌄</i></span>
+            </summary>
+            <div class="physics-principles">
+                <article class="principle-card">
+                    <span class="principle-index">01 / ДВИЖЕНИЕ</span>
+                    <h3>Инерция и ускорение</h3>
+                    <p>У Эрвина сохраняется горизонтальная скорость, а нажатие кнопки постепенно её меняет. Это упрощённая иллюстрация I закона инерции и II закона Ньютона.</p>
+                    <code>F = ma</code><small>идея закона, не вычисление в игре</small>
+                </article>
+                <article class="principle-card">
+                    <span class="principle-index">02 / ГРАВИТАЦИЯ</span>
+                    <h3>Падение и прыжок</h3>
+                    <p>Твёрдая и жидкая формы ускоряются вниз. Прыжок задаёт начальную скорость вверх; платформа останавливает падение и поддерживает героя. Полёт газа — прямое управление, не подъёмная сила.</p>
+                </article>
+                <article class="principle-card">
+                    <span class="principle-index">03 / КОНТАКТ</span>
+                    <h3>Столкновения и сопротивление</h3>
+                    <p>Стены и платформы блокируют формы по игровым хитбоксам. Без движения скорость постепенно затухает — это условная модель трения и сопротивления.</p>
+                </article>
+                <article class="principle-card states-card">
+                    <span class="principle-index">04 / СОСТОЯНИЯ ВЕЩЕСТВА</span>
+                    <h3>Твёрдое · жидкость · газ</h3>
+                    <ul>
+                        <li><b>Твёрдое:</b> обычно сохраняет форму и объём; в игре прыгает и нажимает плиты.</li>
+                        <li><b>Жидкость:</b> сохраняет объём, течёт и принимает форму сосуда; в игре пролезает в щели.</li>
+                        <li><b>Газ:</b> не сохраняет форму и объём, заполняет доступное пространство и сжимается; в игре свободно летает через шахты.</li>
+                    </ul>
+                </article>
+                <article class="principle-card">
+                    <span class="principle-index">05 / ВРЕМЯ</span>
+                    <h3>Поля, потоки и импульсы</h3>
+                    <p>В ядре восходящий поток поднимает газ, а канал переносит жидкость к сигналу. Дозорные и импульсные поля работают по циклу. Это упрощённые игровые силы, а не расчёт воздушной динамики или вязкости.</p>
+                </article>
+                <article class="principle-card">
+                    <span class="principle-index">06 / КВАНТОВАЯ ФИЗИКА</span>
+                    <h3>Научная идея и художественный образ</h3>
+                    <p>Двойственность, запутанность и измерение объяснены ниже. Превращения кота и враг-наблюдатель — фантазия: в физике «наблюдение» означает взаимодействие с прибором или средой, а не взгляд человека.</p>
+                </article>
+            </div>
+            <p class="physics-model-limit"><b>ГРАНИЦА МОДЕЛИ:</b> единицы движения условные; весовая плита проверяет форму и контакт с землёй, а не массу. Игра не рассчитывает давление, плавучесть, вязкость, теплообмен, смену агрегатного состояния, сохранение энергии и импульса или III закон Ньютона.</p>
+        </details>
+
+        <section class="game-layout" aria-label="Квантовая лаборатория">
+            <aside class="chapter-rail">
+                <div class="rail-heading"><span>СЛОИ РЕАЛЬНОСТИ</span><span class="rail-status" id="rail-status">● 01 ОТКРЫТ</span></div>
+                <div class="chapter-list" id="chapter-list" aria-label="Главы игры"></div>
+                <div class="rail-story">
+                    <span class="story-label">ЗАПИСЬ ЭРВИНА · 00:01</span>
+                    <p id="story-text">«Я не подопытный. Я построил эту коробку. И, кажется, сам в неё себя запер».</p>
+                    <div class="story-author"><span class="author-avatar">Э</span><span>ЭРВИН ШРЁДИНГЕР<small>кот-физик · автор эксперимента</small></span></div>
+                </div>
+                <details class="truth-card">
+                    <summary><span>⚛</span> Что здесь настоящего?</summary>
+                    <p>В игре кот меняет три макроскопические формы. В реальности квантовые объекты проявляют волновые и корпускулярные свойства — это не переключение формы и не выбор сознания.</p>
+                    <a href="#physics-notes">Ещё две короткие заметки ↓</a>
+                </details>
+                <div class="rail-bottom"><span class="signal-bars"><i></i><i></i><i></i><i></i></span> КОГЕРЕНТНОСТЬ <b>63%</b></div>
+            </aside>
+
+            <div class="game-column">
+                <div class="game-toolbar">
+                    <div class="level-heading"><span class="level-kicker" id="level-kicker">УРОВЕНЬ 01 / ЗНАКОМСТВО</span><strong id="level-title">Не та коробка</strong></div>
+                    <div class="objective"><span class="objective-icon">◈</span><span id="objective-text">Доберись до выхода. Найди секрет.</span></div>
+                    <div class="phase-status is-solid" id="phase-status" aria-live="polite">
+                        <span class="phase-symbol" id="phase-symbol">■</span>
+                        <span><small>ФОРМА</small><strong id="phase-name">ТВЁРДОЕ</strong></span>
+                    </div>
+                    <div class="life-counter" id="life-counter" aria-label="Три жизни">
+                        <span class="life-heart active">♥</span><span class="life-heart active">♥</span><span class="life-heart active">♥</span>
+                    </div>
+                    <div class="timer-counter"><small>ВРЕМЯ</small><strong id="timer-value">00:00</strong></div>
+                    <button class="icon-button hint-button" id="hint-button" type="button" aria-label="Показать подсказку" title="Подсказка">?</button>
+                    <button class="icon-button" id="pause-button" type="button" aria-label="Пауза" title="Пауза (P)">Ⅱ</button>
+                    <button class="icon-button" id="restart-button" type="button" aria-label="Перезапустить уровень" title="Заново (R)">↻</button>
+                </div>
+
+                <div class="canvas-wrap state-solid" id="canvas-wrap" data-phase="solid">
+                    <canvas id="game-canvas" width="960" height="500" aria-label="Платформер: переключай твёрдую, жидкую и газообразную форму, чтобы пройти препятствия"></canvas>
+                    <div class="canvas-vignette" aria-hidden="true"></div>
+                    <div class="phase-flash" id="phase-flash" aria-hidden="true"></div>
+                    <div class="game-overlay" id="game-overlay">
+                        <div class="overlay-card">
+                            <span class="overlay-kicker" id="overlay-kicker">ЭРВИН · СОСТОЯНИЕ НЕОПРЕДЕЛЕНО</span>
+                            <h2 id="overlay-title">Это всё ещё ты?</h2>
+                            <p id="overlay-copy">Перед первым шлюзом машина оставила пустую чашу. В записи Эрвина сказано: «Она откликается только на настоящий вес».</p>
+                            <button class="primary-button" id="overlay-action" type="button">Начать эксперимент <span aria-hidden="true">→</span></button>
+                            <div class="ending-choices" id="ending-choices" hidden>
+                                <button class="ending-choice" type="button" data-ending="one">Стать одним</button>
+                                <button class="ending-choice" type="button" data-ending="two">Сохранить обе жизни</button>
+                            </div>
+                            <span class="overlay-hint" id="overlay-hint">A / D — ДВИЖЕНИЕ · W — ПРЫЖОК (ТВЁРДАЯ ФОРМА) · W / ↑ — ГАЗ ВВЕРХ · S / ↓ — ГАЗ ВНИЗ · SPACE — ФОРМА</span>
+                        </div>
+                    </div>
+                    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+                    <div class="control-hint"><kbd data-key-label="left">A</kbd><kbd data-key-label="right">D</kbd><span>движение</span><kbd data-key-label="jump">W</kbd><span>прыжок · твёрдая форма</span><kbd>W</kbd><kbd>↑</kbd><span>газ вверх</span><kbd>S</kbd><kbd>↓</kbd><span>газ вниз</span><kbd data-key-label="phase">SPACE</kbd><span>форма</span></div>
+                    <div class="touch-controls" aria-label="Сенсорное управление">
+                        <div class="touch-move">
+                            <button type="button" data-control="left" aria-label="Двигаться влево">←</button>
+                            <button type="button" data-control="right" aria-label="Двигаться вправо">→</button>
+                        </div>
+                        <div class="touch-vertical" aria-label="Управление полётом">
+                            <button type="button" data-control="up" aria-label="Лететь вверх">↑</button>
+                            <button type="button" data-control="down" aria-label="Лететь вниз">↓</button>
+                        </div>
+                        <div class="touch-actions">
+                            <button type="button" data-action="jump" aria-label="Прыгнуть">↑<small>ПРЫЖОК</small></button>
+                            <button class="phase-control" type="button" data-action="phase" aria-label="Переключить форму">◉<small>ФОРМА</small></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-footer">
+                    <div class="progress-block"><span id="progress-title">АРТЕФАКТ</span><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><b id="progress-label">НЕ НАЙДЕН</b></div>
+                    <div class="physics-note"><span class="physics-symbol" id="physics-symbol">■</span><span id="physics-note">ТВЁРДОЕ <b>Прыгай и опирайся на платформы</b></span></div>
+                    <span class="star-preview" id="star-preview" aria-label="Три звезды">☆☆☆</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="postgame-panel" id="postgame-panel" aria-labelledby="postgame-title" hidden>
+            <div class="postgame-heading">
+                <div><span class="section-kicker">ПОСЛЕ ФИНАЛА · ПОВТОРНЫЕ ЗАБЕГИ</span><h2 id="postgame-title">История продолжается</h2></div>
+                <p>Переиграй главы за артефактами, чистым прохождением и рекордом времени.</p>
+            </div>
+            <div class="challenge-summary" id="challenge-summary"></div>
+            <div class="challenge-replays" id="challenge-replays"></div>
+        </section>
+
+        <section class="physics-section" id="physics-notes" aria-labelledby="physics-title">
+            <div class="physics-section-heading"><span class="section-kicker">НЕБОЛЬШАЯ ПАУЗА МЕЖДУ МИРАМИ</span><h2 id="physics-title">Что здесь настоящего?</h2></div>
+            <div class="physics-cards">
+                <article class="physics-card"><span>01 / ДВОЙСТВЕННОСТЬ</span><h3>Волна и частица</h3><p>В опыте с двумя щелями отдельные фотоны попадают на экран точками, а множество попаданий складывается в интерференционную картину. «Волна» и «частица» — способы описать результаты измерений.</p></article>
+                <article class="physics-card"><span>02 / ЗАПУТАННОСТЬ</span><h3>Связь без сообщения</h3><p>Запутанные частицы дают корреляции, нарушающие неравенства Белла. Но это не позволяет передавать информацию быстрее света.</p></article>
+                <article class="physics-card"><span>03 / НАБЛЮДЕНИЕ</span><h3>Не нужен наблюдатель-человек</h3><p>Измерение — физическое взаимодействие системы с прибором или средой. Сознание не заставляет квантовую систему «выбрать» исход.</p></article>
+            </div>
+            <p class="fiction-note">Три игровые формы Эрвина — художественная механика, а не буквальное описание квантовой физики.</p>
+        </section>
+
+        <footer class="page-footer"><span>QUANTUM <span class="brand-dot">/</span> ДВЕ ЖИЗНИ</span><span>ОДНО СОСТОЯНИЕ — НЕ ВСЯ ИСТОРИЯ</span></footer>
+    </main>
+    <script src="game.js"></script>
+</body>
+</html>
